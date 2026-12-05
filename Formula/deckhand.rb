@@ -4,6 +4,11 @@ class Deckhand < Formula
   url "https://github.com/zemyblue/homebrew-tap/releases/download/v0.2.7/deckhand-0.2.7.tar.gz"
   sha256 "75b57fa357eb57f84b244502f96d116988861fed9fc27391cc460d695794fcca"
 
+  bottle do
+    root_url "https://github.com/zemyblue/homebrew-tap/releases/download/deckhand-0.2.7"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "e0059562b02c569db36799f3c7eee164410c865b42ef210c9d3cc9f64dbe81b4"
+  end
+
   depends_on arch: :arm64 # Apple silicon only: no Intel bottle is built
   depends_on :macos
   depends_on "python@3.14"
