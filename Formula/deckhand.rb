@@ -1,13 +1,8 @@
 class Deckhand < Formula
   desc "Host app and web simulator for a cmux/Claude Code macro keypad"
   homepage "https://github.com/zemyblue/homebrew-tap"
-  url "https://github.com/zemyblue/homebrew-tap/releases/download/v0.2.6/deckhand-0.2.6.tar.gz"
-  sha256 "3b8595005f2d80f7a118edc58e4968665a6133ea9140d98ff1a50de8638517cb"
-
-  bottle do
-    root_url "https://github.com/zemyblue/homebrew-tap/releases/download/deckhand-0.2.6"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "b4d25c4c359dc2f705937914acc83b0db0cb319e45f23c0f41a6ad75c6143a52"
-  end
+  url "https://github.com/zemyblue/homebrew-tap/releases/download/v0.2.7/deckhand-0.2.7.tar.gz"
+  sha256 "75b57fa357eb57f84b244502f96d116988861fed9fc27391cc460d695794fcca"
 
   depends_on arch: :arm64 # Apple silicon only: no Intel bottle is built
   depends_on :macos
