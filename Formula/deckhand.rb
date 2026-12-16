@@ -1,13 +1,8 @@
 class Deckhand < Formula
   desc "Host app and web simulator for a cmux/Claude Code macro keypad"
   homepage "https://github.com/zemyblue/homebrew-tap"
-  url "https://github.com/zemyblue/homebrew-tap/releases/download/v0.2.8/deckhand-0.2.8.tar.gz"
-  sha256 "69ed318390ef5b76ef77d44187b52005e02ef7c9917639b62e09a650afd478df"
-
-  bottle do
-    root_url "https://github.com/zemyblue/homebrew-tap/releases/download/deckhand-0.2.8"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "8f40dfc7eb8fcc046a2d9ac82be5cececc3ed6950f1dbb7050c7b6452105345f"
-  end
+  url "https://github.com/zemyblue/homebrew-tap/releases/download/v0.3.0/deckhand-0.3.0.tar.gz"
+  sha256 "f3a5fb42f363e3adf68d5622f049f4da96c1adf8dd0556fa33233bd8a1487629"
 
   depends_on arch: :arm64 # Apple silicon only: no Intel bottle is built
   depends_on :macos
@@ -51,9 +46,10 @@ class Deckhand < Formula
     SH
   end
 
-  # login agent, registered by `deckhand setup` (which first switches cmux to automation mode, with consent)
+  # login agent, registered by `deckhand setup` (which first switches cmux to automation mode, with consent, when
+  # cmux is the chosen terminal app)
   service do
-    run [opt_bin/"deckhand", "device", "--full", "--wait-cmux", "--menubar"]
+    run [opt_bin/"deckhand", "device", "--full", "--wait-terminal", "--menubar"]
     keep_alive true
     # launchd runs an agent at a lowered priority with coalesced timers by default: the voice key's repeats then
     # come 115 ms apart (measured 2026-11-18), a hair under the 120 ms at which Claude Code sees the key go up,
