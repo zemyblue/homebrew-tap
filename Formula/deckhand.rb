@@ -1,13 +1,8 @@
 class Deckhand < Formula
   desc "Host app and web simulator for a cmux/Claude Code macro keypad"
   homepage "https://github.com/zemyblue/homebrew-tap"
-  url "https://github.com/zemyblue/homebrew-tap/releases/download/v0.3.0/deckhand-0.3.0.tar.gz"
-  sha256 "f3a5fb42f363e3adf68d5622f049f4da96c1adf8dd0556fa33233bd8a1487629"
-
-  bottle do
-    root_url "https://github.com/zemyblue/homebrew-tap/releases/download/deckhand-0.3.0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "906cf2a7b29ebbdd55c780766267d632b86ad648f1248706bac7c11762cf2cbf"
-  end
+  url "https://github.com/zemyblue/homebrew-tap/releases/download/v0.4.0/deckhand-0.4.0.tar.gz"
+  sha256 "b1dd6ab3ea2b6c36d07339fc716030d64ff09c7d5034b3c4d8442316b3b882af"
 
   depends_on arch: :arm64 # Apple silicon only: no Intel bottle is built
   depends_on :macos
@@ -42,6 +37,7 @@ class Deckhand < Formula
     # site-packages, so only these files are imported
     (libexec/"launch.py").write <<~PY
       import sys
+      sys.argv[0] = "#{opt_bin}/deckhand" # what `deckhand usage --on` writes down: this link stays on upgrade
       from deckhand.cli import main
       sys.exit(main())
     PY
