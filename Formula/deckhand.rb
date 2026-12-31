@@ -1,13 +1,9 @@
 class Deckhand < Formula
   desc "Host app and web simulator for a cmux/Claude Code macro keypad"
   homepage "https://github.com/zemyblue/homebrew-tap"
-  url "https://github.com/zemyblue/homebrew-tap/releases/download/v0.4.0/deckhand-0.4.0.tar.gz"
-  sha256 "b1dd6ab3ea2b6c36d07339fc716030d64ff09c7d5034b3c4d8442316b3b882af"
-
-  bottle do
-    root_url "https://github.com/zemyblue/homebrew-tap/releases/download/deckhand-0.4.0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ab57b8aad6d2b5152e553c4a0ee971fb7fdd05eb466c2bb26366375ff0ece9cb"
-  end
+  # deckhand up to 0.4.0 finds the newest version by this text: /releases/download/v0.5.0/deckhand-
+  url "https://github.com/zemyblue/homebrew-tap/releases/download/deckhand-0.5.0/deckhand-0.5.0.tar.gz"
+  sha256 "c06f9e7468a7bbe3cb1d27c9af0080733a7983156781a6d46f8389aa3bfbaefc"
 
   depends_on arch: :arm64 # Apple silicon only: no Intel bottle is built
   depends_on :macos
@@ -29,12 +25,33 @@ class Deckhand < Formula
     sha256 "88be6d452e7531f695ce6d41428aa74bcaade9ddbc50af592419b9f2fbb7c879"
   end
 
+  resource "pyobjc-framework-corebluetooth" do
+    url "https://files.pythonhosted.org/packages/85/fc/767e3d3f2d032e512912a4990f043f64806a462ad189827d4ffe9f87a947/pyobjc_framework_corebluetooth-13.0-cp314-cp314-macosx_10_15_universal2.whl"
+    sha256 "2803bb9a03a0adb5a77df9995e116b6f3773480e9195dbdb6d20ee8385d0bfb2"
+  end
+
+  resource "pyobjc-framework-libdispatch" do
+    url "https://files.pythonhosted.org/packages/d3/d3/15fcfa0f98bdfea20735b6e7ab4c17fc907785cb44c5646ccc2ba05a444e/pyobjc_framework_libdispatch-13.0-cp314-cp314-macosx_10_15_universal2.whl"
+    sha256 "b725e5ea9a881258d94646a3e09287c3608d560539abe04c75ba8b95847fe999"
+  end
+
+  resource "bleak" do
+    url "https://files.pythonhosted.org/packages/4d/f4/25642dbebe4d7aff3b36f95eae40c46a31f40b0f30f8c87b057456534ae3/bleak-3.1.0-py3-none-any.whl"
+    sha256 "3cb08e03039f6e477c276252540416b287d4e3de63a86732780ff93a2f6e73ef"
+  end
+
   def install
     libexec.install "deckhand", "deckhand_core"
     libexec.install "keypad" if File.directory?("keypad")
     resource("pyserial").stage { libexec.install "serial" }
     # a wheel is a zip of importable files: unpack it next to the packages (no pip, nothing to build)
-    %w[pyobjc-core pyobjc-framework-cocoa].each do |r|
+    %w[
+      pyobjc-core
+      pyobjc-framework-cocoa
+      pyobjc-framework-corebluetooth
+      pyobjc-framework-libdispatch
+      bleak
+    ].each do |r|
       system "unzip", "-q", "-o", resource(r).cached_download, "-d", libexec
     end
     rm_r libexec/"PyObjCTest" # pyobjc's own test suite: not needed to run
@@ -75,6 +92,8 @@ class Deckhand < Formula
                                      then menu bar > "deckhand 다시 시작" (or log in again).
                                      (brew services restart also works, but macOS then shows its
                                      "background item" notice again.)
+      Wireless keypad:               pair it in System Settings > Bluetooth; macOS then asks once whether
+                                     "python" may use Bluetooth: allow it.
       Undo setup:                    deckhand uninstall
     EOS
   end
@@ -85,5 +104,8 @@ class Deckhand < Formula
     # the menu bar's AppKit (unpacked pyobjc wheels) imports with the formula's Python
     system formula_opt_bin("python@3.14")/"python3.14", "-E", "-s", "-c",
            "import sys; sys.path.insert(0, '#{libexec}'); import AppKit, PyObjCTools.AppHelper"
+    # Bluetooth: imports only, the radio is not used
+    system formula_opt_bin("python@3.14")/"python3.14", "-E", "-s", "-c",
+           "import sys; sys.path.insert(0, '#{libexec}'); import CoreBluetooth, dispatch, bleak"
   end
 end

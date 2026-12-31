@@ -33,6 +33,6 @@ brew services restart deckhand   # if setup runs it in the background (otherwise
 ## This repository
 
 - `Formula/<program>.rb`: one install recipe per program. The deckhand source bundle is in this repository's
-  Releases (`v<version>`).
+  Releases (`<name>-<version>`).
 - Prebuilt installs (bottles) are made by GitHub Actions: `brew test-bot` builds on a pull request that changes a
   formula, and the `brew pr-pull` workflow uploads the bottle to Releases and commits the `bottle do` block.
